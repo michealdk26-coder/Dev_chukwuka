@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            padding: 15px;
+        }
+
+        .calculator {
+            background-color: #fff;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            width: 100%;
+            max-width: 400px;
+            padding: 25px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+            font-weight: 600;
+            font-size: clamp(1.5rem, 4vw, 1.8rem);
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            color: #555;
+            font-size: clamp(0.9rem, 3vw, 1rem);
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: clamp(1rem, 3.5vw, 1.1rem);
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #2575fc;
+        }
+
+        .operations {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin: 20px 0;
+        }
+
+        .operation-btn {
+            padding: clamp(12px, 3.5vw, 15px);
+            border: none;
+            border-radius: 8px;
+            background-color: #f0f0f0;
+            font-size: clamp(1rem, 3.5vw, 1.2rem);
+            cursor: pointer;
+            transition: all 0.2s;
+            min-height: 50px;
+        }
+
+        .operation-btn:hover {
+            background-color: #e0e0e0;
+        }
+
+        .operation-btn:active {
+            transform: scale(0.98);
+        }
+
+        .operation-btn.operator {
+            background-color: #2575fc;
+            color: white;
+        }
+
+        .operation-btn.operator:hover {
+            background-color: #1c68e3;
+        }
+
+        .output-group {
+            margin-top: 20px;
+        }
+
+        .output {
+            background-color: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            padding: 14px;
+            font-size: clamp(1.1rem, 3.5vw, 1.3rem);
+            text-align: center;
+            min-height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+            font-weight: 500;
+            word-break: break-all;
+            overflow-wrap: break-word;
+            /* Ensure output never overflows */
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Special styling for very long numbers */
+        .output.long-number {
+            font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+            padding: 12px 8px;
+        }
+
+        .clear-btn {
+            width: 100%;
+            padding: 14px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 8px;
+            background-color: #ff6b6b;
+            color: white;
+            font-size: clamp(1rem, 3.5vw, 1.1rem);
+            cursor: pointer;
+            transition: background-color 0.2s;
+            min-height: 50px;
+        }
+
+        .clear-btn:hover {
+            background-color: #ff5252;
+        }
+
+        /* Extra small devices */
+        @media (max-width: 360px) {
+            .calculator {
+                padding: 20px 15px;
+            }
+            
+            .operations {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 6px;
+            }
+            
+            .output {
+                padding: 12px 8px;
+                font-size: clamp(1rem, 3vw, 1.2rem);
+            }
+        }
+
+        /* Small devices */
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            .calculator {
+                padding: 20px;
+            }
+        }
+
+        /* Large devices */
+        @media (min-width: 1024px) {
+            .calculator {
+                max-width: 450px;
+            }
+        }
+
+        /* Very small screens - extra precautions */
+        @media (max-width: 320px) {
+            .calculator {
+                padding: 15px 10px;
+            }
+            
+            .output {
+                font-size: 0.9rem;
+                padding: 10px 6px;
+            }
+            
+            input {
+                padding: 10px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <h1>Chukwuka Simple Calculator</h1>
+        
+        <div class="input-group">
+            <label for="num1">First Number:</label>
+            <input type="number" id="num1" placeholder="Enter first number">
+        </div>
+        
+        <div class="input-group">
+            <label for="num2">Second Number:</label>
+            <input type="number" id="num2" placeholder="Enter second number">
+        </div>
+        
+        <div class="operations">
+            <button class="operation-btn operator" data-operation="add">+</button>
+            <button class="operation-btn operator" data-operation="subtract">-</button>
+            <button class="operation-btn operator" data-operation="multiply">×</button>
+            <button class="operation-btn operator" data-operation="divide">÷</button>
+        </div>
+        
+        <div class="output-group">
+            <label for="result">Result:</label>
+            <div class="output" id="result">0</div>
+        </div>
+        
+        <button class="clear-btn" id="clear">Clear All</button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const num1Input = document.getElementById('num1');
+            const num2Input = document.getElementById('num2');
+            const resultOutput = document.getElementById('result');
+            const operationButtons = document.querySelectorAll('.operation-btn');
+            const clearButton = document.getElementById('clear');
+            
+            // Function to format long numbers for display
+            function formatNumber(num) {
+                const str = num.toString();
+                
+                // For very long numbers, use scientific notation on small screens
+                if (str.length > 12 && window.innerWidth < 768) {
+                    return num.toExponential(6);
+                }
+                
+                // For extremely long numbers, always use scientific notation
+                if (str.length > 15) {
+                    return num.toExponential(8);
+                }
+                
+                return str;
+            }
+            
+            // Function to handle output display
+            function displayResult(value) {
+                resultOutput.textContent = value;
+                resultOutput.style.color = '#333';
+                
+                // Add special class for long numbers
+                if (value.toString().length > 10) {
+                    resultOutput.classList.add('long-number');
+                } else {
+                    resultOutput.classList.remove('long-number');
+                }
+            }
+            
+            // Function to perform calculations
+            function calculate(operation) {
+                const num1 = parseFloat(num1Input.value);
+                const num2 = parseFloat(num2Input.value);
+                
+                // Validate inputs
+                if (isNaN(num1) || isNaN(num2)) {
+                    resultOutput.textContent = 'Please enter valid numbers';
+                    resultOutput.style.color = '#ff6b6b';
+                    resultOutput.classList.remove('long-number');
+                    return;
+                }
+                
+                let result;
+                
+                switch(operation) {
+                    case 'add':
+                        result = num1 + num2;
+                        break;
+                    case 'subtract':
+                        result = num1 - num2;
+                        break;
+                    case 'multiply':
+                        result = num1 * num2;
+                        break;
+                    case 'divide':
+                        if (num2 === 0) {
+                            resultOutput.textContent = 'Cannot divide by zero';
+                            resultOutput.style.color = '#ff6b6b';
+                            resultOutput.classList.remove('long-number');
+                            return;
+                        }
+                        result = num1 / num2;
+                        break;
+                    default:
+                        result = 'Invalid operation';
+                }
+                
+                // Format and display result
+                displayResult(formatNumber(result));
+            }
+            
+            // Add event listeners to operation buttons
+            operationButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    calculate(this.dataset.operation);
+                });
+            });
+            
+            // Clear button functionality
+            clearButton.addEventListener('click', function() {
+                num1Input.value = '';
+                num2Input.value = '';
+                displayResult('0');
+                num1Input.focus();
+            });
+            
+            // Allow calculations with Enter key
+            document.addEventListener('keydown', function(event) {
+                if (event.key === 'Enter') {
+                    // If both inputs have values, perform addition by default
+                    if (num1Input.value && num2Input.value) {
+                        calculate('add');
+                    }
+                }
+            });
+            
+            // Handle window resize to adjust number formatting
+            window.addEventListener('resize', function() {
+                // If there's a current result, reformat it for the new screen size
+                const currentResult = resultOutput.textContent;
+                if (currentResult && currentResult !== '0' && 
+                    currentResult !== 'Please enter valid numbers' && 
+                    currentResult !== 'Cannot divide by zero') {
+                    
+                    // Try to parse the current result as a number
+                    const num = parseFloat(currentResult);
+                    if (!isNaN(num)) {
+                        displayResult(formatNumber(num));
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
